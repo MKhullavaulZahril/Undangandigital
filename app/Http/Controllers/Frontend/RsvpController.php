@@ -51,7 +51,7 @@ class RsvpController extends Controller
         // Buat pesan dan link WhatsApp ke kontak pengantin
         $pria = config('wedding.mempelai_pria.panggilan', 'Mempelai Pria');
         $wanita = config('wedding.mempelai_wanita.panggilan', 'Mempelai Wanita');
-        $waPengantin = (string) (config('wedding.wa_pengantin') ?: env('WA_PENGANTIN', '6281234567890'));
+        $waPengantin = (string) (config('wedding.wa_pengantin') ?: env('WA_PENGANTIN', '6283898946839'));
 
         $waDigits = preg_replace('/\D+/', '', $waPengantin);
         if (str_starts_with($waDigits, '0')) {

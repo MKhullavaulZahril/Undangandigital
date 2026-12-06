@@ -76,7 +76,7 @@
         <!-- Embed Google Maps Interaktif (Responsif 100% & Loading Lazy) -->
         <div class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm mb-4 bg-stone-100">
             <iframe 
-                src="{{ $lokasi['maps_embed_url'] ?? ($lokasi['embed_url'] ?? config('wedding.lokasi_default.maps_embed_url', config('wedding.lokasi.embed_url'))) }}" 
+                src="{{ $lokasi['maps_embed_url'] ?? ($lokasi['embed_url'] ?? config('wedding.lokasi_default.maps_embed_url')) }}" 
                 width="100%" 
                 height="220" 
                 style="border:0;" 
@@ -90,7 +90,7 @@
 
         <!-- Tombol Buka di Google Maps -->
         <a 
-            href="{{ $lokasi['maps_url'] ?? ($lokasi['gmaps_url'] ?? config('wedding.lokasi_default.maps_url', config('wedding.lokasi.gmaps_url'))) }}" 
+            href="{{ $lokasi['maps_url'] ?? ($lokasi['gmaps_url'] ?? config('wedding.lokasi_default.maps_url')) }}" 
             target="_blank" 
             rel="noopener noreferrer"
             class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-2xl bg-[#231F1D] hover:bg-[#1A1A1A] active:scale-95 text-[#C5A059] font-isi font-semibold text-xs tracking-wider shadow-md transition-all duration-300 transform hover:scale-[1.01] cursor-pointer"

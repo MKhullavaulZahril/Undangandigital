@@ -6,11 +6,11 @@
         </p>
         
         <h2 class="font-judul text-xl md:text-2xl font-bold text-[#1A1A1A] leading-snug">
-            Assalamu'alaikum Warahmatullahi Wabarakatuh
+            {{ config('wedding.teks.salam_pembuka', "Assalamu'alaikum Warahmatullahi Wabarakatuh") }}
         </h2>
         
         <p class="font-isi italic text-xs md:text-[13px] text-[#4A4A4A] max-w-xs mx-auto leading-relaxed mt-3">
-            Maha Suci Allah SWT yang telah menciptakan makhluk-Nya berpasang-pasangan. Dengan memohon rahmat dan ridho-Nya, kami bermaksud menyelenggarakan pernikahan putra-putri kami:
+            {{ config('wedding.teks.pengantar_mempelai', 'Maha Suci Allah SWT yang telah menciptakan makhluk-Nya berpasang-pasangan. Dengan memohon rahmat dan ridho-Nya, kami bermaksud menyelenggarakan pernikahan putra-putri kami:') }}
         </p>
     </div>
 

@@ -91,8 +91,8 @@ class UndanganController extends Controller
             $akadEnd = $akadStart->copy()->addHours(3);
         }
 
-        $tempatGcal = $primaryEvent['tempat'] ?? ($lokasi['tempat'] ?? config('wedding.akad.tempat'));
-        $alamatGcal = $primaryEvent['alamat'] ?? ($lokasi['alamat'] ?? config('wedding.akad.alamat'));
+        $tempatGcal = $primaryEvent['tempat'] ?? ($lokasi['tempat'] ?? config('wedding.lokasi_default.tempat'));
+        $alamatGcal = $primaryEvent['alamat'] ?? ($lokasi['alamat'] ?? config('wedding.lokasi_default.alamat'));
 
         $gcalUrl = 'https://calendar.google.com/calendar/render?' . http_build_query([
             'action'  => 'TEMPLATE',

@@ -6,7 +6,7 @@
 
     <!-- Salam Penutup -->
     <h3 class="font-judul text-lg md:text-xl font-bold text-[#1A1A1A] mb-6 leading-snug">
-        Wassalamu'alaikum Warahmatullahi Wabarakatuh
+        {{ config('wedding.teks.salam_penutup', "Wassalamu'alaikum Warahmatullahi Wabarakatuh") }}
     </h3>
 
     <!-- Teks Kami Yang Berbahagia -->
@@ -46,7 +46,7 @@
         } elseif (str_starts_with($waDigits, '8')) {
             $waDigits = '62' . $waDigits;
         }
-        $pesanTanya = rawurlencode('Halo, saya tertarik ingin membuat undangan digital seperti ini. Boleh minta info detailnya?');
+        $pesanTanya = rawurlencode(config('wedding.teks.wa_pembuat_pesan', 'Halo, saya tertarik ingin membuat undangan digital seperti ini. Boleh minta info detailnya?'));
         $waUrlPembuat = 'https://api.whatsapp.com/send?phone=' . $waDigits . '&text=' . $pesanTanya;
     @endphp
 

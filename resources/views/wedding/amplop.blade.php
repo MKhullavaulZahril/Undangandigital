@@ -19,7 +19,7 @@
         
         <!-- Pesan Pengantar -->
         <p class="font-isi italic text-xs text-[#F9F6EE]/80 leading-relaxed mb-6 px-1">
-            Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Jika Anda bermaksud memberikan tanda kasih berupa bingkisan digital, dapat melalui rekening berikut:
+            {{ config('wedding.teks.pengantar_amplop', 'Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Jika Anda bermaksud memberikan tanda kasih berupa bingkisan digital, dapat melalui rekening berikut:') }}
         </p>
 
         <!-- Daftar Kartu Rekening dari Config -->

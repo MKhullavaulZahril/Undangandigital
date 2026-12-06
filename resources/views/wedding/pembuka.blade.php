@@ -3,7 +3,7 @@
     <div class="flex flex-col items-center mb-4">
         <img src="{{ asset('images/ornamen/gunungan.svg') }}" alt="Gunungan" class="w-8 h-11 object-contain mb-2">
         <h3 class="font-judul text-[13px] tracking-[0.3em] text-[#C5A059] uppercase font-bold">
-            Pawiwahan Ageng
+            {{ config('wedding.teks.judul_pembuka', 'Pawiwahan Ageng') }}
         </h3>
     </div>
 
@@ -37,14 +37,14 @@
         </h2>
         <p class="font-isi text-[11px] md:text-xs text-[#4A4A4A] tracking-[0.2em] uppercase font-medium mt-1">
             @php
-                $pembukaIso = $targetCountdown ?? ($acara['akad']['target_iso'] ?? config('wedding.countdown_default', config('wedding.akad.target_iso')));
+                $pembukaIso = $targetCountdown ?? ($acara['akad']['target_iso'] ?? config('wedding.countdown_default', config('wedding.acara_default.0.target_iso', '2026-12-22T08:00:00+07:00')));
                 try {
                     $pembukaTanggal = strtoupper(\Carbon\Carbon::parse($pembukaIso)->translatedFormat('l, d F Y'));
                 } catch (\Throwable $e) {
-                    $pembukaTanggal = strtoupper($acara['akad']['tanggal'] ?? config('wedding.akad.tanggal'));
+                    $pembukaTanggal = strtoupper(trim(($acara['akad']['tanggal_angka'] ?? '') . ' ' . ($acara['akad']['bulan_tahun'] ?? '')));
                 }
             @endphp
-            {{ $acara['akad']['weton'] ?? ($acara['weton'] ?? (config('wedding.akad.weton') ?? $pembukaTanggal)) }}
+            {{ $acara['akad']['weton'] ?? ($acara['weton'] ?? $pembukaTanggal) }}
         </p>
     </div>
 

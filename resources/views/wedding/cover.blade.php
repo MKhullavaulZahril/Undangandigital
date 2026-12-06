@@ -35,7 +35,7 @@
         </div>
 
         <p class="font-judul text-[#C5A059] text-sm md:text-base tracking-[0.25em] uppercase font-semibold mb-2">
-            Undangan Pernikahan
+            {{ config('wedding.teks.judul_cover', 'Undangan Pernikahan') }}
         </p>
 
         <h1 class="font-judul text-[36px] leading-tight font-bold text-white tracking-wide drop-shadow-md">
@@ -85,11 +85,11 @@
 
         <p class="font-judul text-[#C5A059] text-[11px] md:text-xs tracking-[0.25em] uppercase font-semibold">
             @php
-                $coverIso = $targetCountdown ?? ($acara['akad']['target_iso'] ?? config('wedding.countdown_default', config('wedding.akad.target_iso')));
+                $coverIso = $targetCountdown ?? ($acara['akad']['target_iso'] ?? config('wedding.countdown_default', config('wedding.acara_default.0.target_iso', '2026-12-22T08:00:00+07:00')));
                 try {
                     $coverTanggal = strtoupper(\Carbon\Carbon::parse($coverIso)->translatedFormat('l, d F Y'));
                 } catch (\Throwable $e) {
-                    $coverTanggal = strtoupper($acara['akad']['tanggal'] ?? config('wedding.akad.tanggal'));
+                    $coverTanggal = strtoupper($acara['akad']['weton'] ?? '');
                 }
             @endphp
             &mdash; {{ $coverTanggal }} &mdash;

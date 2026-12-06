@@ -18,6 +18,8 @@ class ExampleTest extends TestCase
         $response->assertViewHas('targetCountdown', '2026-12-22T08:00:00+07:00');
         $response->assertSee('Akad Nikah');
         $response->assertSee('Resepsi Pernikahan');
+        $response->assertSee('13:00 - Selesai WIB');
+        $response->assertSee('Selasa, 22 Desember 2026');
         $response->assertSee('Rumah Bapak Rekso Wibowo');
         $response->assertSee('Dsn. Nglaban RT 033 RW 009');
 
@@ -38,6 +40,7 @@ class ExampleTest extends TestCase
         $response->assertViewHas('isTamuPria', true);
         $response->assertViewHas('targetCountdown', '2026-12-23T10:00:00+07:00');
         $response->assertSee('Ngunduh Mantu');
+        $response->assertSee('Rabu, 23 Desember 2026');
         $response->assertSee('Kediaman Mempelai Pria (Bpk. Subagyo)');
         $response->assertSee('Dsn. Nglawak Ds. Nglawak');
 
@@ -62,6 +65,7 @@ class ExampleTest extends TestCase
         $response->assertViewHas('isTamuPria', true);
         $response->assertViewHas('targetCountdown', '2026-12-23T10:00:00+07:00');
         $response->assertSee('Ngunduh Mantu');
+        $response->assertSee('Rabu, 23 Desember 2026');
 
         $gcalUrl = $response->viewData('gcalUrl');
         $this->assertStringContainsString('dates=20261223', $gcalUrl);

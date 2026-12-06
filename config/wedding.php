@@ -7,8 +7,9 @@
  * 
  * File ini adalah SATU-SATUNYA file yang perlu Anda ubah jika ingin mengganti:
  * - Daftar slug tamu pihak pria & pemisahan acara (acara_default vs acara_pria)
- * - Rangkaian Acara (Akad & Resepsi vs Ngunduh Mantu)
+ * - Rangkaian Acara & weton (Akad & Resepsi vs Ngunduh Mantu)
  * - Lokasi Acara & Google Maps (lokasi_default vs lokasi_pria)
+ * - Teks judul, pengantar, & salam umum ('teks')
  * - Nama mempelai pria & wanita
  * - Foto-foto mempelai & galeri
  * - Nomor rekening / amplop digital & alamat kado fisik
@@ -20,7 +21,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | 1. Pengaturan Dasar & Waktu
+    | 1. Pengaturan Dasar & Teks Umum
     |--------------------------------------------------------------------------
     */
     'timezone' => 'Asia/Jakarta',
@@ -31,13 +32,24 @@ return [
     // Teks kota / daerah yang muncul di footer bawah
     'lokasi_teks' => 'Nganjuk, Jawa Timur',
 
+    // Teks judul & salam yang bisa disesuaikan dengan kebutuhan acara
+    'teks' => [
+        'judul_cover'        => 'Undangan Pernikahan',
+        'judul_pembuka'      => 'Pawiwahan Ageng',
+        'salam_pembuka'      => "Assalamu'alaikum Warahmatullahi Wabarakatuh",
+        'pengantar_mempelai' => 'Maha Suci Allah SWT yang telah menciptakan makhluk-Nya berpasang-pasangan. Dengan memohon rahmat dan ridho-Nya, kami bermaksud menyelenggarakan pernikahan putra-putri kami:',
+        'pengantar_amplop'   => 'Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Jika Anda bermaksud memberikan tanda kasih berupa bingkisan digital, dapat melalui rekening berikut:',
+        'salam_penutup'      => "Wassalamu'alaikum Warahmatullahi Wabarakatuh",
+        'wa_pembuat_pesan'   => 'Halo, saya tertarik ingin membuat undangan digital seperti ini. Boleh minta info detailnya?',
+    ],
+
 
     /*
     |--------------------------------------------------------------------------
     | 2. Daftar Tamu Pihak Mempelai Pria (Slug Huruf Kecil)
     |--------------------------------------------------------------------------
     | Masukkan slug nama tamu khusus pihak mempelai pria di sini.
-    | Ketika tamu membuka link dengan slug yang terdaftar di sini (misal: /budi-santoso),
+    | Ketika tamu membuka link dengan slug yang terdaftar di sini (misal: /dewi-magetan),
     | web secara otomatis hanya merender 1 acara ("Ngunduh Mantu") dan lokasi pria.
     */
     'tamu_pria' => [
@@ -65,21 +77,22 @@ return [
             'tanggal_angka' => '22',
             'hari'          => 'TUESDAY',
             'bulan_tahun'   => 'DEC 2026',
+            'weton'         => 'Selasa, 22 Desember 2026',
             'waktu'         => '08:00 WIB - 10:00 WIB',
             'tempat'        => 'Rumah Bapak Rekso Wibowo',
             'alamat'        => 'Dsn. Nglaban RT 033 RW 009 Ds. Babadan Kec. Patianrowo',
             'target_iso'    => '2026-12-22T08:00:00+07:00',
         ],
         [
-            'badge'         => 'WALIMATUL \'URSY',
+            'badge'         => 'Resepsi',
             'judul'         => 'Resepsi Pernikahan',
             'tanggal_angka' => '22',
             'hari'          => 'TUESDAY',
             'bulan_tahun'   => 'DEC 2026',
-            'waktu'         => '10:00 - 14:00 WIB',
+            'waktu'         => '13:00 - Selesai',
             'tempat'        => 'Rumah Bapak Rekso Wibowo',
             'alamat'        => 'Dsn. Nglaban RT 033 RW 009 Ds. Babadan Kec. Patianrowo',
-            'target_iso'    => '2026-12-22T10:00:00+07:00',
+            'target_iso'    => '2026-12-22T13:00:00+07:00',
         ],
     ],
 
@@ -116,6 +129,7 @@ return [
             'tanggal_angka' => '23',
             'hari'          => 'WEDNESDAY',
             'bulan_tahun'   => 'DEC 2026',
+            'weton'         => 'Rabu, 23 Desember 2026',
             'waktu'         => '10:00 WIB - Selesai',
             'tempat'        => 'Kediaman Mempelai Pria (Bpk. Subagyo)',
             'alamat'        => 'Dsn. Nglawak Ds. Nglawak, Kec. Kertosono, Kab. Nganjuk',
@@ -177,40 +191,10 @@ return [
     |--------------------------------------------------------------------------
     | Kontak WhatsApp Pengantin & Pembuat
     |--------------------------------------------------------------------------
+    | Diubah langsung dari sini (tidak tertimpa oleh .env).
     */
-    'wa_pengantin' => env('WA_PENGANTIN', '6281234567890'),
-    'wa_pembuat'   => env('WA_PEMBUAT', '6285183142297'),
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Konfigurasi Kompatibilitas Legacy (Akad, Resepsi, Lokasi)
-    |--------------------------------------------------------------------------
-    */
-    'akad' => [
-        'judul'       => 'Akad Nikah',
-        'tanggal'     => '22 Desember 2026',
-        'target_iso'  => '2026-12-22T08:00:00+07:00',
-        'weton'       => 'Selasa, 22 Desember 2026',
-        'jam_mulai'   => '08:00',
-        'jam_selesai' => '10:00 WIB',
-        'jam'         => '08:00 WIB - 10:00 WIB',
-        'tempat'      => 'Rumah Bapak Rekso Wibowo',
-        'alamat'      => 'Dsn. Nglaban RT 033 RW 009 Ds. Babadan Kec. Patianrowo',
-    ],
-
-    'resepsi' => [
-        'judul'   => 'Resepsi Pernikahan',
-        'tanggal' => '22 Desember 2026',
-        'jam'     => '10:00 - 14:00 WIB',
-        'tempat'  => 'Rumah Bapak Rekso Wibowo',
-        'alamat'  => 'Dsn. Nglaban RT 033 RW 009 Ds. Babadan Kec. Patianrowo',
-    ],
-
-    'lokasi' => [
-        'gmaps_url' => 'https://maps.google.com/?q=-7.564881,112.079360',
-        'embed_url' => 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3956.4!2d112.07936!3d-7.564881!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zN8KwMzMnNTMuNiJTIDExMsKwMDQnNDUuNyJF!5e0!3m2!1sid!2sid!4v1000000000000!5m2!1sid!2sid',
-    ],
+    'wa_pengantin' => '6283898946839',
+    'wa_pembuat'   => '6285183142297',
 
 
     /*
